@@ -16,3 +16,9 @@ class Library:
                 f"- {item.describe()}, {item.loan_days()} days"
             )
         return "\n".join(lines)
+    def __len__(self):
+        return len(self._items)
+    def __contains__(self, title):
+        return self.find(title) is not None
+    def __iter__(self):
+        return iter(self._items)
